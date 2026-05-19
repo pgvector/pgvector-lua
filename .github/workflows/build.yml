@@ -4,8 +4,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: leafo/gh-actions-lua@v12
+      - uses: actions/checkout@v6
+      - uses: leafo/gh-actions-lua@v13
       - uses: leafo/gh-actions-luarocks@v6
       - run: |
           luarocks install pgmoon
@@ -16,7 +16,7 @@ jobs:
           dev-files: true
       - run: |
           cd /tmp
-          git clone --branch v0.8.1 https://github.com/pgvector/pgvector.git
+          git clone --branch v0.8.2 https://github.com/pgvector/pgvector.git
           cd pgvector
           make
           sudo make install

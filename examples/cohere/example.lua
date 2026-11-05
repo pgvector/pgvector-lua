@@ -11,7 +11,7 @@ local pg = pgmoon.new({
 assert(pg:connect())
 assert(pg:query("CREATE EXTENSION IF NOT EXISTS vector"))
 assert(pg:query("DROP TABLE IF EXISTS documents"))
-assert(pg:query("CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(1536))"))
+assert(pg:query("CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(2048))"))
 
 function embed(texts, input_type)
   local api_key = os.getenv("CO_API_KEY")
@@ -20,7 +20,7 @@ function embed(texts, input_type)
   local url = "https://api.cohere.com/v2/embed"
   local data = {
     texts = texts,
-    model = "embed-v4.0",
+    model = "embed-v5.0-pro",
     input_type = input_type,
     embedding_types = {"ubinary"}
   }
